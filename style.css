@@ -1,0 +1,262 @@
+:root {
+  --bg-gradient-start: #FFDEE9;
+  --bg-gradient-end: #FFFFFF;
+  --text-primary: #D35D82; 
+  --text-secondary: #EBA8B6;
+  --font-chubby: 'Pacifico', cursive;
+  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-jp: 'Noto Sans JP', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-y: scroll;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+.scroll-container {
+  width: 100%;
+}
+
+.section-screen {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.webgl-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+#app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  padding: 2.5rem 2rem;
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+}
+
+.nav-links {
+  display: flex;
+  gap: 3.5rem;
+  backdrop-filter: blur(5px);
+  padding: 0.5rem 2rem;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+  font-weight: 300;
+  transition: all 0.5s ease;
+  opacity: 0.6;
+}
+
+.nav-link:hover {
+  opacity: 1;
+}
+
+.font-chubby {
+  font-family: var(--font-chubby);
+  font-weight: 400;
+  text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.5);
+}
+
+.main-title {
+  font-family: var(--font-chubby);
+  font-size: 3.5rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.glass-card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  padding: 3rem 4rem;
+  text-align: center;
+  box-shadow: 0 8px 32px 0 rgba(211, 93, 130, 0.2);
+  max-width: 90%;
+}
+
+.timer-content h2, .playlist-content h2 {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+.timer-display {
+  font-family: var(--font-sans);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.timer-display b {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.timer-subtext {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: #666;
+  font-style: italic;
+}
+
+.main-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+  gap: 4rem;
+}
+
+.left-section {
+  flex: 1.2;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+  z-index: 10;
+}
+
+.blur-text-wrapper {
+  width: 100%;
+}
+
+.blur-word {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 0.8rem;
+}
+
+.blur-char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(20px);
+  transition: opacity 1s cubic-bezier(0.165, 0.84, 0.44, 1), 
+              filter 1s cubic-bezier(0.165, 0.84, 0.44, 1), 
+              transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+  font-family: var(--font-chubby);
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  font-weight: 400;
+  color: #d15682;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+  letter-spacing: 0.05rem;
+}
+
+.blur-char.visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.right-section {
+  flex: 0.8;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  height: 100%;
+}
+
+.tree-container {
+  width: 100%;
+  max-width: 800px;
+  height: 90vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.minimalist-tree {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+.leaves-canopy, .petals-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.static-leaf {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background-image: url('/petal_transparent.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: opacity 2s ease;
+  z-index: 4;
+}
+
+.petal {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background-image: url('/petal_transparent.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Specific Font Variations for Blur Text */
+.font-jp { font-family: 'Noto Sans JP', sans-serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 300; }
+.font-serif { font-family: 'Playfair Display', serif; }
+
+@media (max-width: 900px) {
+  .main-container { flex-direction: column; padding-top: 100px; gap: 2rem; }
+  .left-section, .right-section { flex: none; width: 100%; text-align: center; justify-content: center; }
+  .blur-char { font-size: 3.5rem; }
+  .tree-container { max-width: 450px; height: 60vh; }
+}
